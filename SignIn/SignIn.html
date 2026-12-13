@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>أفق | تسجيل الدخول</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 25px;
+      background:
+        radial-gradient(circle at top right, #393064, transparent 40%),
+        linear-gradient(135deg, #17152c, #252044);
+      color: #fff;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 460px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.13);
+      border-radius: 24px;
+      padding: 35px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      backdrop-filter: blur(15px);
+    }
+
+    .logo {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .logo-icon {
+      font-size: 38px;
+      color: #c4a7ff;
+    }
+
+    h1 {
+      font-size: 27px;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: #c5bfd9;
+      font-size: 14px;
+      margin-bottom: 28px;
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #51496e;
+      border-radius: 12px;
+      background: #292442;
+      color: white;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    input:focus, select:focus {
+      border-color: #b69aff;
+      box-shadow: 0 0 0 3px rgba(182,154,255,0.15);
+    }
+
+    input::placeholder {
+      color: #aaa2c0;
+    }
+
+    select:invalid {
+      color: #aaa2c0;
+    }
+
+    select option {
+      color: white;
+      background: #292442;
+    }
+
+    .password-wrapper {
+      position: relative;
+    }
+
+    .password-wrapper input {
+      padding-left: 65px;
+    }
+
+    .toggle-password {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: #c4a7ff;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    button[type="submit"] {
+      width: 100%;
+      padding: 14px;
+      margin-top: 8px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #c4a7ff, #9670e8);
+      color: #21183b;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button[type="submit"]:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(150,112,232,0.3);
+    }
+
+    button:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .message {
+      display: none;
+      margin-top: 18px;
+      padding: 12px;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .error {
+      display: block;
+      color: #ffc1c1;
+      background: rgba(220,60,60,0.15);
+      border: 1px solid #a94e61;
+    }
+
+    .success {
+      display: block;
+      color: #b8f5d0;
+      background: rgba(50,180,110,0.15);
+      border: 1px solid #398c65;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 22px;
+      color: #c5bfd9;
+      font-size: 13px;
+    }
+
+    .footer a {
+      color: #c4a7ff;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 25px 20px;
+      }
+
+      h1 {
+        font-size: 23px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="container">
+
+    <div class="logo">
+      <div class="logo-icon">✦</div>
+      <h1>أفق التعليمية</h1>
+      <p class="subtitle">
+        مرحباً بك! سجّل دخولك وتابع رحلتك التعليمية
+      </p>
+    </div>
+    <form id="loginForm" novalidate>
+
+      <div class="field">
+        <label for="username">اسم المستخدم</label>
+        <input
+          type="text"
+          id="username"
+          name="username"
+          placeholder="أدخل اسم المستخدم"
+          required
+        >
+      </div>
+
+      <div class="field">
+        <label for="email">البريد الإلكتروني</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="example@email.com"
+          required
+        >
+      </div>
+
+      <div class="field">
+        <label for="password">كلمة المرور</label>
+        <div class="password-wrapper">
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="أدخل كلمة المرور"
+            required
+            minlength="8"
+          >
+          <button
+            type="button"
+            class="toggle-password"
+            id="togglePassword"
+          >إظهار</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="major">التخصص الدراسي</label>
+        <select id="major" name="major" required>
+          <option value="" disabled selected>
+            اختر تخصصك الدراسي
+          </option>
+          <option value="software">هندسة البرمجيات</option>
+          <option value="informatics">الهندسة المعلوماتية</option>
+          <option value="ai">الذكاء الاصطناعي</option>
+          <option value="computer-science">علوم الحاسوب</option>
+          <option value="business">إدارة الأعمال</option>
+          <option value="other">تخصص آخر</option>
+        </select>
+      </div>
+
+      <button type="submit" id="submitBtn">
+        تسجيل الدخول
+      </button>
+
+      <div
+        id="message"
+        class="message"
+        role="status"
+        aria-live="polite"
+      ></div>
+
+    </form>
+
+    <div class="footer">
+      ليس لديك حساب؟
+      <a href="#">إنشاء حساب جديد</a>
+    </div>
+
+  </main>
+
+  <script>
+    const form = document.getElementById('loginForm');
+    const message = document.getElementById('message');
+    const password = document.getElementById('password');
+    const togglePassword = document.getElementById('togglePassword');
+    const submitBtn = document.getElementById('submitBtn');
+
+    // إظهار وإخفاء كلمة المرور
+    togglePassword.addEventListener('click', () => {
+      const hidden = password.type === 'password';
+
+      password.type = hidden ? 'text' : 'password';
+      togglePassword.textContent = hidden ? 'إخفاء' : 'إظهار';
+    });
+
+    // إظهار الرسائل
+    function showMessage(text, type) {
+      message.textContent = text;
+      message.className = 'message ' + type;
+    }
+
+    // التحقق من البيانات
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      message.className = 'message';
+
+      const username =
+        document.getElementById('username').value.trim();
+
+      const email =
+        document.getElementById('email').value.trim();
+
+      const major =
+        document.getElementById('major').value;
+
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (!username  !email  !password.value || !major) {
+        showMessage(
+          'يرجى ملء جميع الحقول المطلوبة.',
+          'error'
+        );
+        return;
+      }
+
+      if (!emailPattern.test(email)) {
+        showMessage(
+          'يرجى إدخال بريد إلكتروني صحيح.',
+          'error'
+        );
+        return;
+      }
+
+      if (password.value.length < 8) {
+        showMessage(
+          'كلمة المرور يجب أن تتكون من 8 أحرف على الأقل.',
+          'error'
+        );
+        return;
+      }
+
+      // محاكاة عملية تسجيل الدخول
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'جارٍ تسجيل الدخول...';
+
+      setTimeout(() => {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'تسجيل الدخول';
+
+        showMessage(
+          'تم التحقق من الحقول بنجاح!',
+          'success'
+        );
+      }, 1200);
+    });
+  </script>
+
+</body>
+</html>
